@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>校园实景资料 · 武汉生物工程学院</title>
+  <link rel="stylesheet" href="assets/references.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html">← 返回校园地图</a>
+    <span>武汉生物工程学院</span>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">校园实景资料</h1>
+      <p>按楼名查阅已保存的校方照片，或打开你已有的 360° 全景图。</p>
+      <a class="platform" href="https://www.720yun.com/vr/a9djtrtnOu1" target="_blank" rel="noopener noreferrer">校方 720 云入口 ↗</a>
+    </section>
+    <nav class="modes" aria-label="实景查看方式">
+      <button type="button" id="show-photos" aria-pressed="true" aria-controls="photos">校方照片</button>
+      <button type="button" id="show-panorama" aria-pressed="false" aria-controls="panorama">本地 360° 全景</button>
+    </nav>
+    <section id="photos" aria-label="校方照片">
+      <div class="tools">
+        <label for="query">搜索地点</label>
+        <input type="search" id="query" placeholder="例如，建筑工程学院、明镜关或图书馆">
+        <output id="count" aria-live="polite"></output>
+      </div>
+      <div class="gallery" id="gallery"></div>
+    </section>
+    <section id="panorama" aria-label="本地 360° 全景" hidden>
+      <div class="tools pano-tools">
+        <label for="panorama-file">打开 2:1 等距柱状全景图</label>
+        <input type="file" id="panorama-file" accept="image/jpeg,image/png,image/webp">
+        <button type="button" id="reset-view" disabled>重置视角</button>
+        <button type="button" id="full-view" disabled>全屏</button>
+      </div>
+      <p class="hint">支持 JPG、PNG、WebP。打开后可拖动或用方向键环视，用滚轮或 + / − 缩放。照片在本机读取。</p>
+      <div id="pano-stage" tabindex="0" aria-label="全景画面，可使用方向键环视">
+        <p id="pano-empty">选择一张全景图开始浏览</p>
+      </div>
+      <p role="status" id="pano-status" class="hint"></p>
+    </section>
+  </main>
+  <dialog id="photo-view">
+    <div class="photo-heading">
+      <div><h2 id="photo-title"></h2><output id="photo-count"></output></div>
+      <button type="button" id="close-photo">关闭</button>
+    </div>
+    <div class="photo-frame"><img id="main-photo" alt=""></div>
+    <div class="photo-controls">
+      <button type="button" id="previous-photo">上一张</button>
+      <a id="photo-source" target="_blank" rel="noopener noreferrer">查看校方原页 ↗</a>
+      <button type="button" id="next-photo">下一张</button>
+    </div>
+  </dialog>
+  <script src="assets/three.min.js" defer></script>
+  <script src="assets/reference-photos.js" defer></script>
+  <script src="assets/references.js" defer></script>
+</body>
+</html>

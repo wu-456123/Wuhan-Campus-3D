@@ -1,0 +1,12 @@
+# Rendered / delivery outputs intentionally excluded from this source package
+*.mp4
+*.mov
+*.avi
+*.zip
+*.blend1
+*.blend2
+*.tmp
+*.bak
+__pycache__/
+.DS_Store
+Thumbs.db

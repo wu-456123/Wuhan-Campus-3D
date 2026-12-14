@@ -1,0 +1,61 @@
+:root {
+  color-scheme: light;
+  font-family: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+  color: #172b29;
+  background: #f2f5ee;
+  --pine: #19443d;
+  --quiet: #4f655d;
+  --line: #c7d5ca;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; text-underline-offset: .24em; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: .50; cursor: default; }
+:focus-visible { outline: 2px solid #397b62; outline-offset: 4px; }
+[hidden] { display: none !important; }
+.topbar { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem max(1.25rem, calc((100vw - 1120px) / 2)); background: #122f2a; color: #f3f9ef; }
+.topbar a { text-decoration: none; font-weight: 700; }
+.topbar span { text-align: right; }
+main { width: min(1120px, calc(100% - 2.5rem)); margin: 0 auto 3.5rem; }
+.intro { padding: clamp(2.4rem, 7vw, 5rem) 0 2rem; }
+.intro h1 { margin: 0; font-size: clamp(2rem, 5.5vw, 4rem); line-height: 1.15; }
+.intro p { margin: 1rem 0 1.45rem; color: var(--quiet); }
+.platform { color: var(--pine); font-weight: 700; }
+.modes { display: flex; gap: .5rem; border-bottom: 1px solid var(--line); }
+.modes button { border: none; border-bottom: 3px solid transparent; background: transparent; color: var(--quiet); padding: .76rem .95rem; }
+.modes button[aria-pressed="true"] { border-bottom-color: var(--pine); color: var(--pine); font-weight: 700; }
+.tools { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem; padding: 1.25rem 0; }
+.tools label { font-weight: 700; }
+.tools input[type="search"] { flex: 1 1 15rem; max-width: 33rem; min-width: 0; padding: .72rem .8rem; border: 1px solid var(--line); background: white; border-radius: .35rem; }
+.tools output, .hint { color: var(--quiet); font-size: .88rem; }
+.gallery { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 237px), 1fr)); }
+.tile { display: flex; padding: 0; text-align: left; overflow: hidden; flex-direction: column; border: 1px solid var(--line); border-radius: .45rem; background: #fff; color: inherit; }
+.tile:hover { border-color: #558371; }
+.tile img { width: 100%; aspect-ratio: 16 / 10; display: block; object-fit: cover; background: #e3eae2; }
+.tile span { display: flex; align-items: baseline; justify-content: space-between; gap: .4rem; padding: .8rem .9rem; width: 100%; }
+.tile small { color: var(--quiet); white-space: nowrap; }
+.pano-tools { padding-bottom: .12rem; }
+input[type="file"] { max-width: 100%; }
+.pano-tools button, .photo-controls button, .photo-heading button { background: white; color: var(--pine); border: 1px solid var(--line); border-radius: .3rem; padding: .5rem .76rem; }
+#pano-stage { display: grid; place-items: center; position: relative; overflow: hidden; height: clamp(260px, 60vw, 630px); border-radius: .4rem; background: #172a27; color: #e6f1e7; touch-action: pan-y; }
+#pano-stage:has(canvas) { touch-action: none; }
+#pano-stage canvas { display: block; cursor: grab; }
+#pano-stage canvas:active { cursor: grabbing; }
+#pano-stage:fullscreen { width: 100%; height: 100%; border-radius: 0; }
+dialog { width: min(850px, 95vw); border: none; border-radius: .45rem; padding: 1rem; background: #f9fbf6; color: inherit; }
+dialog::backdrop { background: #0b201be0; }
+.photo-heading, .photo-controls { display: flex; justify-content: space-between; align-items: center; gap: .6rem; }
+.photo-heading h2 { margin: 0; font-size: 1.3rem; }
+.photo-heading output { font-size: .85rem; color: var(--quiet); }
+.photo-frame { display: grid; place-items: center; margin: .8rem 0; background: #e8eee5; }
+.photo-frame img { display: block; max-width: 100%; max-height: 68vh; object-fit: contain; }
+.photo-controls a { font-size: .9rem; text-align: center; }
+@media (max-width: 560px) {
+  .topbar { font-size: .87rem; padding-inline: 1rem; }
+  main { width: calc(100% - 2rem); }
+  .tools label { width: 100%; }
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+  .tile span { padding: .58rem .56rem; display: grid; font-size: .87rem; }
+}

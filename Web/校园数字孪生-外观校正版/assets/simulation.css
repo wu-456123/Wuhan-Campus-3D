@@ -1,0 +1,18 @@
+.simTools{position:absolute;right:23px;top:75px;display:flex;gap:5px}
+.simTools button,#weatherPanel,#walkPad button{background:#fcfdf9f5;border:1px solid #cbd6ca;border-radius:7px;box-shadow:var(--shadow);color:var(--ink)}
+.simTools button{padding:7px 10px;font-size:12px}
+.simTools button[aria-pressed=true],.simTools button[aria-expanded=true]{background:#245f48;color:white}
+#compass{top:117px}
+#weatherPanel{position:absolute;right:23px;top:112px;z-index:3;width:190px;padding:12px 15px}
+#weatherPanel label{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:12px;gap:7px}
+#weatherPanel label+label{margin-top:12px}
+#weatherPanel select{padding:4px 6px;border:1px solid var(--line);border-radius:5px;color:var(--ink);background:white}
+#weatherPanel input{width:100%;margin:0;accent-color:var(--green)}
+#walkPad{display:grid;grid-template-columns:repeat(3,36px);gap:4px;position:absolute;left:22px;bottom:51px}
+#walkPad button{height:33px;touch-action:none;user-select:none;-webkit-user-select:none;font-size:18px}
+#walkPad button:first-child{grid-column:2}#walkPad button:nth-child(2){grid-column:1}
+#walkPad button:active{background:#245f48;color:white}
+.walking #detail,.walking #scale,.walking #labels,.walking #top,.walking #plus,.walking #minus,.walking #compass,.walking .rightTools hr{display:none}
+.walking #canvasHost canvas{cursor:grab}.walking #canvasHost canvas:active{cursor:grabbing}
+#canvasHost canvas:focus{outline:none}
+@media(max-width:760px){.simTools{top:55px;right:11px}.simTools button{padding:6px 7px;font-size:11px}#compass{top:89px}#weatherPanel{right:11px;top:88px}#walkPad{left:12px;bottom:45px;grid-template-columns:repeat(3,43px)}#walkPad button{height:40px}.walking .viewhead .subtitle{max-width:140px;display:block}}
